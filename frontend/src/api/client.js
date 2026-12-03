@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_BASE_URL || '';
+const BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.API_BASE_URL || '').replace(/\/+$/, '');
 const TOKEN_KEY = 'vedatax.token';
 
 export const tokenStore = {
