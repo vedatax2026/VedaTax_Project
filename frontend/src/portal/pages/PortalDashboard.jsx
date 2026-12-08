@@ -111,7 +111,7 @@ function Overview({ filing }) {
                 {enquiries.data.map((e) => (
                   <tr key={e.id}>
                     <td>{serviceTitle(e.countryCode, e.serviceSlug)}</td>
-                    <td>{e.countryCode.toUpperCase()}</td>
+                    <td><img className="country-flag country-flag--sm" src={`/flag-${e.countryCode}.svg`} alt={`${e.countryCode.toUpperCase()} flag`} width="26" height="20" /></td>
                     <td>{formatDate(e.createdAt)}</td>
                     <td><span className="badge">{e.status}</span></td>
                   </tr>

@@ -37,7 +37,7 @@ export default function AdminFilingDetail() {
           <div>
             <h1 className="p-title">{client.fullName}</h1>
             <p className="muted">
-              <span className={`flag flag--sm flag--${filing.countryCode}`}>{filing.countryCode.toUpperCase()}</span>{' '}
+              <img className="country-flag country-flag--sm" src={`/flag-${filing.countryCode}.svg`} alt="" width="26" height="20" />{' '}
               {COUNTRY_SHORT[filing.countryCode]} · {filing.yearLabel} · due {formatLongDate(data.dueDate)} · filing #{filing.id}
             </p>
           </div>

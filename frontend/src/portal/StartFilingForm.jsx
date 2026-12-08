@@ -58,7 +58,13 @@ export default function StartFilingForm({ onDone }) {
             className={`start-filing__country ${country === o.code ? 'is-active' : ''}`}
             onClick={() => setCountry(o.code)}
           >
-            <span className={`flag flag--${o.code}`}>{o.code.toUpperCase()}</span>
+            <img
+              className="country-flag"
+              src={`/flag-${o.code}.svg`}
+              alt={`${LABELS[o.code]} flag`}
+              width="34"
+              height="24"
+            />
             {LABELS[o.code]}
           </button>
         ))}

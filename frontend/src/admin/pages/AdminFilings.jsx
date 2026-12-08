@@ -91,7 +91,7 @@ export default function AdminFilings() {
                         <strong>{f.clientName}</strong><small>{f.clientEmail}</small>
                       </Link>
                     </td>
-                    <td data-label="Return"><span className={`flag flag--sm flag--${f.countryCode}`}>{f.countryCode.toUpperCase()}</span> {COUNTRY_SHORT[f.countryCode]} · {f.yearLabel}</td>
+                    <td data-label="Return"><img className="country-flag country-flag--sm" src={`/flag-${f.countryCode}.svg`} alt="" width="26" height="20" /> {COUNTRY_SHORT[f.countryCode]} · {f.yearLabel}</td>
                     <td data-label="Status"><span className={STAGE_BADGE[f.status]}>{STAGE_LABELS[f.status]}</span></td>
                     <td data-label="Docs">{f.documentCount}</td>
                     <td data-label="Invoice">{f.invoiceStatus ? <span className={INVOICE_BADGE[f.invoiceStatus]}>{f.invoiceStatus}</span> : <span className="muted">—</span>}</td>

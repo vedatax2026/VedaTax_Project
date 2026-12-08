@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" fill="none">
   <defs>
+    <style>
+      .globe-grid {
+        transform-origin: 620px 250px;
+        animation: globe-spin 28s linear infinite;
+      }
+      @keyframes globe-spin {
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .globe-grid { animation: none; }
+      }
+    </style>
     <radialGradient id="light">
       <stop stop-color="#2dd4bf" stop-opacity=".2"/>
       <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
@@ -9,7 +21,7 @@
     </linearGradient>
   </defs>
   <ellipse cx="620" cy="250" rx="290" ry="250" fill="url(#light)"/>
-  <g stroke="#7dd3fc" stroke-opacity=".2">
+  <g class="globe-grid" stroke="#7dd3fc" stroke-opacity=".2">
     <circle cx="620" cy="250" r="195"/>
     <ellipse cx="620" cy="250" rx="125" ry="195"/>
     <ellipse cx="620" cy="250" rx="52" ry="195"/>

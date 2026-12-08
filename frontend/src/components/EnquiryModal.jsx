@@ -74,7 +74,13 @@ export default function EnquiryModal() {
                 aria-pressed={code === c.code}
                 onClick={() => pickCountry(c.code)}
               >
-                <span className="country-card__code">{c.code.toUpperCase()}</span>
+                <img
+                  className="country-card__flag"
+                  src={`/flag-${c.code}.svg`}
+                  alt={`${c.name} flag`}
+                  width="34"
+                  height="24"
+                />
                 <strong>{c.name}</strong>
                 <small>{c.menuTitle}</small>
               </button>

@@ -80,7 +80,7 @@ export default function AdminEnquiries() {
                       {e.phone && <a href={`tel:${e.phone.replace(/\s/g, '')}`}>{e.phone}</a>}
                     </span>
                   </td>
-                  <td data-label="Service"><span className={`flag flag--sm flag--${e.countryCode}`}>{e.countryCode.toUpperCase()}</span> {serviceTitle(e.countryCode, e.serviceSlug)}</td>
+                  <td data-label="Service"><img className="country-flag country-flag--sm" src={`/flag-${e.countryCode}.svg`} alt="" width="26" height="20" /> {serviceTitle(e.countryCode, e.serviceSlug)}</td>
                   <td data-label="Message" className="admin-message">{e.message || <span className="muted">—</span>}</td>
                   <td data-label="Status">
                     <select className={`admin-status ${BADGE[e.status]}`} value={e.status} disabled={savingId === e.id}
