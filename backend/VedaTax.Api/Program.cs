@@ -44,8 +44,11 @@ builder.Services.AddSingleton<FileStorage>();
 builder.Services.AddScoped<ReferralService>();
 
 // ---- CORS for the React dev server ----
-var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:5173"];
-builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
+var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
+    ?? ["http://localhost:5173", "https://www.vedatax.com"];
+
+builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+    p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
