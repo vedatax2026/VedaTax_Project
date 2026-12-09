@@ -18,12 +18,21 @@ const STEPS = [
   ['Review your return before filing', 'Your adviser explains the next step and filing status.'],
 ];
 
+const TRUST_STATS = [
+  { value: 12, suffix: '', label: 'Years of experience', icon: <><circle cx="12" cy="8" r="5" /><path d="m9 12-1.5 9L12 18l4.5 3L15 12m-3-7 1 2 2 .3-1.5 1.5.4 2.2L12 10l-1.9 1 .4-2.2L9 7.3l2-.3 1-2Z" /></> },
+  { value: 80, suffix: '+', label: 'Tax experts', icon: <><circle cx="10" cy="8" r="3" /><path d="M4 20v-2a6 6 0 0 1 12 0v2H4Zm14-11v6m-3-3h6" /></> },
+  { value: 30000, suffix: '+', label: 'Clients served', icon: <><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Zm13-5a5 5 0 0 1 5 5h-3" /></> },
+  { value: 99, suffix: '%', label: 'Client satisfaction', icon: <><circle cx="12" cy="12" r="9" /><path d="m12 6 1.8 3.7 4.1.6-3 2.9.7 4.1-3.6-1.9-3.6 1.9.7-4.1-3-2.9 4.1-.6L12 6Z" /></> },
+];
+
 export default function Home() {
   const { country, setCountry, menu, menuStatus, openEnquiry } = useSite();
   const { data: info } = useFetch(() => api.country(country), [country]);
   const [popup, setPopup] = useState(null);
   const [seenCards, setSeenCards] = useState([]);
+  const [statsProgress, setStatsProgress] = useState(0);
   const serviceCardsRef = useRef(null);
+  const trustStatsRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -37,6 +46,51 @@ export default function Home() {
     serviceCardsRef.current.querySelectorAll('.service-card').forEach((card) => observer.observe(card));
     return () => observer.disconnect();
   }, [menu]);
+
+  useEffect(() => {
+    const section = trustStatsRef.current;
+    const statsGrid = section?.querySelector('.home-trust__stats');
+    if (!statsGrid) return undefined;
+
+    let frame = null;
+    let startedAt = null;
+    let hasStarted = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const isVisible = entry.isIntersecting && entry.intersectionRatio >= .15;
+        if (isVisible && !hasStarted) {
+          hasStarted = true;
+          startedAt = null;
+          setStatsProgress(0);
+
+          const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1500 : 3000;
+          const animate = (now) => {
+            if (startedAt === null) startedAt = now;
+            const progress = Math.min((now - startedAt) / duration, 1);
+            setStatsProgress(progress);
+            if (progress < 1) {
+              frame = requestAnimationFrame(animate);
+            } else {
+              frame = null;
+            }
+          };
+          frame = requestAnimationFrame(animate);
+        } else if (!entry.isIntersecting && hasStarted) {
+          hasStarted = false;
+          startedAt = null;
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+          setStatsProgress(0);
+        }
+      });
+    }, { threshold: [0, .15] });
+
+    observer.observe(statsGrid);
+    return () => {
+      observer.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <>
@@ -173,6 +227,23 @@ export default function Home() {
           <div className="cta-band__actions">
             <button type="button" className="btn btn--green btn--lg" onClick={() => openEnquiry({ country })}>Request a free consultation</button>
             <Link to="/contact" className="btn btn--outline btn--lg">Contact options</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-trust" aria-label="VedaTax experience" ref={trustStatsRef}>
+        <div className="container">
+          <p className="home-trust__intro">Professional tax solutions for individuals, NRIs and businesses across the United States, Canada and India.</p>
+          <div className="home-trust__stats">
+            {TRUST_STATS.map((stat) => (
+              <article className="home-trust__card" key={stat.label}>
+                <span className="home-trust__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{stat.icon}</svg>
+                </span>
+                <strong>{Math.floor(stat.value * statsProgress).toLocaleString('en-US')}<span>{stat.suffix}</span></strong>
+                <span>{stat.label}</span>
+              </article>
+            ))}
           </div>
         </div>
       </section>
