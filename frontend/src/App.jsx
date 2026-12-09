@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import Logo from './components/Logo';
 import EnquiryModal from './components/EnquiryModal';
 import AssistantPopup from './components/AssistantPopup';
 import Home from './pages/Home';
@@ -26,6 +27,8 @@ import AdminFilings from './admin/pages/AdminFilings';
 import AdminFilingDetail from './admin/pages/AdminFilingDetail';
 import AdminEnquiries from './admin/pages/AdminEnquiries';
 
+const WELCOME_SESSION_KEY = 'vedatax-welcome-seen';
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -45,8 +48,58 @@ function SiteLayout() {
 }
 
 export default function App() {
+  const [showWelcome, setShowWelcome] = useState(() => (
+    window.location.pathname === '/' && window.sessionStorage.getItem(WELCOME_SESSION_KEY) !== 'true'
+  ));
+  const [showReloadLogo, setShowReloadLogo] = useState(
+    () => window.sessionStorage.getItem(WELCOME_SESSION_KEY) === 'true'
+  );
+
+  useEffect(() => {
+    if (showWelcome) window.sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
+  }, [showWelcome]);
+
+  useEffect(() => {
+    if (!showReloadLogo) return undefined;
+
+    const hideReloadLogo = () => setShowReloadLogo(false);
+    let timeoutId;
+    if (document.readyState === 'complete') {
+      timeoutId = window.setTimeout(hideReloadLogo, 350);
+    } else {
+      window.addEventListener('load', hideReloadLogo, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('load', hideReloadLogo);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [showReloadLogo]);
+
   return (
     <>
+      {showReloadLogo && !showWelcome && (
+        <div className="reload-logo-loader" role="status" aria-label="Loading VedaTax">
+          <img src="/vedatax-mark.jpeg" alt="" />
+        </div>
+      )}
+      {showWelcome && (
+        <div
+          className="welcome-splash"
+          role="status"
+          aria-label="Welcome to VedaTax"
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) setShowWelcome(false);
+          }}
+        >
+          <div className="welcome-splash__content">
+            <div className="welcome-splash__brand" aria-hidden="true">
+              <Logo light />
+            </div>
+            <h1 className="welcome-splash__greeting">Welcome to <span>VedaTax</span></h1>
+          </div>
+        </div>
+      )}
       <ScrollToTop />
       <Routes>
         <Route element={<SiteLayout />}>
