@@ -31,15 +31,15 @@ export default function Footer() {
             <ul className="site-footer__contact-list">
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM10 6h4m-3 12h2" /></svg>
-                <span><a href="tel:+16232555250">+1 623-255-5250</a><a href="tel:+14782160229">+1 478-216-0229</a></span>
+                <a href="tel:+15173034140">517-303-4140</a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m4 7 8 6 8-6" /></svg>
-                <a href="mailto:info@ustaxfiles.com">info@ustaxfiles.com</a>
+                <a href="mailto:info@vedatax.com">info@vedatax.com</a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
-                <a href="https://ustaxfiles.com/">ustaxfiles.com</a>
+                <a href="https://www.vedatax.com/">vedatax.com</a>
               </li>
             </ul>
           </section>
